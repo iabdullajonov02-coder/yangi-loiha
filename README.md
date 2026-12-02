@@ -1,22 +1,16 @@
-# Bilim darajasi Telegram boti
+Bot sizning kompyuteringizda ishlaydi va Telegram serveridan yangi xabarlarni doimiy so'rab turadi. Foydalanuvchi tugma bossa, bot javob tayyorlab qaytaradi.
 
-CEFR, TOEFL, SAT va Milliy sertifikat bo'yicha daraja aniqlash testlari va Claude yordamchisi (faqat o'quv fanlari).
+Foydalanuvchi yo'li:
 
-## Ishga tushirish
+/start bosadi va tilni tanlaydi (o'zbek yoki ingliz).
+Menyudan test turini (CEFR yoki Milliy sertifikat) va fanni tanlaydi.
+Savollarga A, B, C, D tugmalari bilan javob beradi. Har javobdan keyin to'g'ri javob va tushuntirish ko'rinadi.
+Oxirida ball va daraja chiqadi va saqlanadi. "Natijalarim" bo'limida ko'rish mumkin.
 
-1. Python 3.10+ o'rnating.
-2. Kutubxonalarni o'rnating:
-   `pip install -r requirements.txt`
-3. `.env.example` faylidan `.env` nomli nusxa yarating va to'ldiring:
-   - `BOT_TOKEN`: Telegramdagi @BotFather orqali olinadi
-   - `ANTHROPIC_API_KEY`: console.anthropic.com saytidan olinadi
-4. Botni ishga tushiring:
-   `python bot.py`
-5. Telegramda botingizni oching va `/start` bosing.
+Savollar tayyor JSON fayllarda turadi (questions/ papkasida). Bot kerakli faylni o'qiydi va variantlarni aralashtiradi. Yangi fayl qo'shsangiz, bot uni o'zi taniydi.
 
-## Fayllar
+Natijalar bot.db bazasida saqlanadi.
 
-- `bot.py`: Telegram qismi (menyu, testlar, savol-javob)
-- `ai.py`: Claude bilan ishlash (savol yaratish va o'qituvchi rejimi)
-- `db.py`: SQLite ma'lumotlar bazasi (til va natijalar)
-- `config.py`: sozlamalar
+Claude hozir o'chiq. API kalit qo'shilsa, savol-javob rejimi yoqiladi.
+
+Bot ishlashi uchun python bot.py ochiq turishi kerak. Yopsangiz, bot to'xtaydi.
